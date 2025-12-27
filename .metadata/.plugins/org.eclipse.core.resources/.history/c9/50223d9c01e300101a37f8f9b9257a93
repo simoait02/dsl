@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+<plugin>
+
+    <!-- Xtext editor -->
+    <extension point="org.eclipse.ui.editors">
+        <editor
+            class="org.example.tododsl.ui.TodoDslExecutableExtensionFactory:org.eclipse.xtext.ui.editor.XtextEditor"
+            contributorClass="org.eclipse.ui.editors.text.TextEditorActionContributor"
+            default="true"
+            extensions="tododsl"
+            id="org.example.tododsl.TodoDsl"
+            name="TodoDsl Editor"/>
+    </extension>
+
+    <!-- Handlers -->
+    <extension point="org.eclipse.ui.handlers">
+        <handler
+            class="org.example.tododsl.ui.TodoDslExecutableExtensionFactory:org.eclipse.xtext.ui.editor.hyperlinking.OpenDeclarationHandler"
+            commandId="org.eclipse.xtext.ui.editor.hyperlinking.OpenDeclaration"/>
+        <handler
+            class="org.example.tododsl.ui.TodoDslExecutableExtensionFactory:org.eclipse.xtext.ui.editor.handler.ValidateActionHandler"
+            commandId="org.example.tododsl.TodoDsl.validate"/>
+    </extension>
+
+    <!-- Editor state -->
+    <extension point="org.eclipse.core.expressions.definitions">
+        <definition id="org.example.tododsl.TodoDsl.Editor.opened">
+            <and>
+                <reference definitionId="isActiveEditorAnInstanceOfXtextEditor"/>
+                <with variable="activeEditor">
+                    <test
+                        property="org.eclipse.xtext.ui.editor.XtextEditor.languageName"
+                        value="org.example.tododsl.TodoDsl"
+                        forcePluginActivation="true"/>
+                </with>
+            </and>
+        </definition>
+    </extension>
+
+    <!-- Preferences -->
+    <extension point="org.eclipse.ui.preferencePages">
+        <page
+            class="org.example.tododsl.ui.TodoDslExecutableExtensionFactory:org.eclipse.xtext.ui.editor.preferences.LanguageRootPreferencePage"
+            id="org.example.tododsl.TodoDsl"
+            name="TodoDsl"/>
+    </extension>
+
+    <!-- Content type -->
+    <extension point="org.eclipse.core.contenttype.contentTypes">
+        <content-type
+            base-type="org.eclipse.core.runtime.text"
+            file-extensions="tododsl"
+            id="org.example.tododsl.TodoDsl.contenttype"
+            name="TodoDsl File"
+            priority="normal"/>
+    </extension>
+
+    <!-- ✔ CORRECT resource service provider (UI side) -->
+    <extension point="org.eclipse.xtext.extension_resourceServiceProvider">
+        <resourceServiceProvider
+            uriExtension="tododsl"
+            class="org.example.tododsl.ui.TodoDslExecutableExtensionFactory:
+                   org.eclipse.xtext.ui.resource.IResourceUIServiceProvider"/>
+    </extension>
+
+    <!-- Builder -->
+    <extension point="org.eclipse.xtext.builder.participant">
+        <participant
+            class="org.example.tododsl.ui.TodoDslExecutableExtensionFactory:
+                   org.eclipse.xtext.builder.IXtextBuilderParticipant"
+            fileExtensions="tododsl"/>
+    </extension>
+
+</plugin>

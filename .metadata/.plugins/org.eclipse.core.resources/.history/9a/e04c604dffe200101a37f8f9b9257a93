@@ -1,0 +1,48 @@
+grammar org.example.tododsl.TodoDsl with org.eclipse.xtext.common.Terminals
+
+import "http://www.eclipse.org/emf/2002/Ecore" as ecore
+
+generate todoDsl "http://www.example.org/tododsl/TodoDsl"
+
+TodoDocument:
+    '__todo__' name=ID '{'
+        categories+=Category*
+        tasks+=Task*
+    '}'
+;
+
+Category:
+    'category' name=ID '{'
+        tasks+=Task*
+    '}'
+;
+
+Task:
+    'task' description=STRING
+    ('completed' '=' completed=BOOLEAN)?
+    ('priority' '=' priority=Priority)?
+    ('tag' '=' tag=Tag)?
+    ('due' '=' dueDate=DueDate)?
+    ('category' '=' category=[Category|QualifiedName])?
+    ';'
+;
+
+enum Priority:
+    URGENT | MOYEN | BAS | NORMAL
+;
+
+Tag:
+    name=ID
+;
+
+DueDate:
+    year=INT '-' month=INT '-' day=INT
+;
+
+terminal BOOLEAN returns ecore::EBoolean:
+    'true' | 'false'
+;
+
+QualifiedName:
+    ID ('.' ID)*
+;

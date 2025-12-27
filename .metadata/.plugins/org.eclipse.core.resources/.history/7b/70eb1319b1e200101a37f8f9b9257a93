@@ -1,0 +1,9 @@
+grammar org.example.tododsl.TodoDsl with org.eclipse.xtext.common.Terminals
+
+generate todoDsl "http://www.example.org/tododsl/TodoDsl"
+
+Model:
+	greetings+=Greeting*;
+	
+Greeting:
+	'Hello' name=ID '!';
